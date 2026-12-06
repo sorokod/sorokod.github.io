@@ -119,7 +119,7 @@
       "publisher": {
         "@id": "https://sorokod.github.io/#organization"
       },
-      "wordCount": 994
+      "wordCount": 995
     }
   ]
 }
@@ -141,7 +141,7 @@
   <meta name="twitter:image" content="https://sorokod.github.io/img/magpie.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-<meta name="generator" content="Hugo 0.171.0">
+<meta name="generator" content="Hugo 0.171.1">
 <link rel="alternate" href="/index.xml" type="application/rss+xml" title="magpie">
 
 
@@ -335,7 +335,7 @@
 Intuitively, one would expect the <strong>ICD</strong> to change with the rest of the IBAN, yet all four examples above have 76.</p>
 <p>To understand this behaviour, we will look closely at how the check digits are generated.</p>
 <h3 id="iban-structure---france">IBAN structure - France</h3>
-<p>SWIFT [1] publishes the authoritative description of the structure. After the country code and check digits, it gives
+<p>SWIFT <a href="/post/2022-10-01-fr-iban/#references">[1]</a> publishes the authoritative description of the structure. After the country code and check digits, it gives
 the French layout as <code>5!n 5!n 11!c 2!n</code>. The IBAN has the following parts:</p>
 <table>
 	<thead>
@@ -415,7 +415,7 @@ Other countries generate NCD differently or, like Germany, have no separate chec
 <h3 id="icd-iban-check-digits-generation">ICD (IBAN check digits) generation</h3>
 <p>Letters are replaced by digits. This is done by taking A ➔ 10, B ➔ 11, etc. In particular F ➔ 15 and  R ➔ 27.
 For example FR00  ➔  <strong>152700</strong>. Note that this is <strong>different</strong> from the conversion used for <strong>NCD</strong>.</p>
-<p>The value <strong>152700</strong> is actually a constant in <strong>ICD</strong> generation. Following the standard mod 97 check [2], <strong>ICD</strong> for
+<p>The value <strong>152700</strong> is actually a constant in <strong>ICD</strong> generation. Following the standard mod 97 check <a href="/post/2022-10-01-fr-iban/#references">[2]</a>, <strong>ICD</strong> for
 France becomes:</p>
 <p><code>ICD = 98 - m(BANK_ID ⊕ ACCOUNT_ID ⊕ NCD ⊕ 152700)</code></p>
 <p>In our example we have</p>
@@ -470,6 +470,7 @@ becomes <strong>221200</strong>:</p>
 </span></span></code></pre></div><p>and indeed, Monaco IBANs with all-digit account values always start with <strong>MC58</strong>.</p>
 <p><strong>The bottom line</strong> is that whenever a French account number consists only of digits, the resulting <strong>ICD</strong> is <strong>76</strong>.</p>
 <hr>
+<h3 id="references">References</h3>
 <ul>
 <li>[1] <a href="https://www.swift.com/resource/iban-registry-pdf">IBAN Registry</a> (PDF)</li>
 <li>[2] <a href="https://en.wikipedia.org/wiki/International_Bank_Account_Number#Validating_the_IBAN">IBAN validation</a> (Wikipedia)</li>
@@ -542,6 +543,7 @@ becomes <strong>221200</strong>:</p>
         <li><a href="#the-long-way">The long way</a></li>
         <li><a href="#why-it-isnt-always-76">Why it isn&rsquo;t always 76</a></li>
         <li><a href="#a-check-monaco">A check: Monaco</a></li>
+        <li><a href="#references">References</a></li>
       </ul>
     </li>
   </ul>
@@ -629,7 +631,7 @@ becomes <strong>221200</strong>:</p>
         </p>
         
         <p class="credits theme-by text-muted">
-          <a href="https://gohugo.io">Hugo v0.171.0</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          <a href="https://gohugo.io">Hugo v0.171.1</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>
